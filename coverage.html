@@ -1,0 +1,2126 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>cmd: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/alegrey91/fwdctl/cmd/apply.go (91.2%)</option>
+				
+				<option value="file1">github.com/alegrey91/fwdctl/cmd/create.go (87.5%)</option>
+				
+				<option value="file2">github.com/alegrey91/fwdctl/cmd/daemon.go (100.0%)</option>
+				
+				<option value="file3">github.com/alegrey91/fwdctl/cmd/daemon_start.go (73.3%)</option>
+				
+				<option value="file4">github.com/alegrey91/fwdctl/cmd/daemon_stop.go (100.0%)</option>
+				
+				<option value="file5">github.com/alegrey91/fwdctl/cmd/delete.go (85.0%)</option>
+				
+				<option value="file6">github.com/alegrey91/fwdctl/cmd/generate.go (33.3%)</option>
+				
+				<option value="file7">github.com/alegrey91/fwdctl/cmd/generate_rules.go (42.9%)</option>
+				
+				<option value="file8">github.com/alegrey91/fwdctl/cmd/generate_systemd.go (50.0%)</option>
+				
+				<option value="file9">github.com/alegrey91/fwdctl/cmd/list.go (75.0%)</option>
+				
+				<option value="file10">github.com/alegrey91/fwdctl/cmd/root.go (100.0%)</option>
+				
+				<option value="file11">github.com/alegrey91/fwdctl/cmd/version.go (100.0%)</option>
+				
+				<option value="file12">github.com/alegrey91/fwdctl/internal/daemon/management.go (18.9%)</option>
+				
+				<option value="file13">github.com/alegrey91/fwdctl/internal/daemon/pid_file.go (75.0%)</option>
+				
+				<option value="file14">github.com/alegrey91/fwdctl/internal/hooks/hooks.go (100.0%)</option>
+				
+				<option value="file15">github.com/alegrey91/fwdctl/internal/printer/json.go (91.7%)</option>
+				
+				<option value="file16">github.com/alegrey91/fwdctl/internal/printer/printer_interface.go (80.0%)</option>
+				
+				<option value="file17">github.com/alegrey91/fwdctl/internal/printer/table.go (90.9%)</option>
+				
+				<option value="file18">github.com/alegrey91/fwdctl/internal/printer/yaml.go (83.3%)</option>
+				
+				<option value="file19">github.com/alegrey91/fwdctl/internal/rules/ruleset.go (90.3%)</option>
+				
+				<option value="file20">github.com/alegrey91/fwdctl/internal/template/rules_template/rules.go (0.0%)</option>
+				
+				<option value="file21">github.com/alegrey91/fwdctl/internal/template/systemd_template/systemd_service.go (78.9%)</option>
+				
+				<option value="file22">github.com/alegrey91/fwdctl/internal/template/template.go (78.6%)</option>
+				
+				<option value="file23">github.com/alegrey91/fwdctl/main.go (100.0%)</option>
+				
+				<option value="file24">github.com/alegrey91/fwdctl/pkg/iptables/forward.go (76.9%)</option>
+				
+				<option value="file25">github.com/alegrey91/fwdctl/pkg/iptables/interface.go (83.3%)</option>
+				
+				<option value="file26">github.com/alegrey91/fwdctl/pkg/iptables/rule.go (82.8%)</option>
+				
+				<option value="file27">github.com/alegrey91/fwdctl/pkg/iptables/utils.go (100.0%)</option>
+				
+				<option value="file28">github.com/alegrey91/fwdctl/pkg/iptables/validation.go (94.9%)</option>
+				
+				<option value="file29">github.com/alegrey91/fwdctl/utils.go (21.6%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+        "os"
+
+        "github.com/spf13/cobra"
+        "golang.org/x/sync/errgroup"
+
+        c "github.com/alegrey91/fwdctl/internal/constants"
+        "github.com/alegrey91/fwdctl/internal/hooks"
+        "github.com/alegrey91/fwdctl/internal/rules"
+        iptables "github.com/alegrey91/fwdctl/pkg/iptables"
+)
+
+// continueOnHookFail is shared by the commands that run rule hooks
+// (apply, delete, daemon). When true, a failing hook is logged and
+// execution continues instead of aborting with a non-zero exit code.
+var continueOnHookFail bool
+
+// applyCmd represents the apply command
+var applyCmd = &amp;cobra.Command{
+        Use:     "apply",
+        Short:   "Apply rules from file",
+        Long:    `Apply rules described in a configuration file`,
+        Example: c.ProgramName + " apply --file rule.yml",
+        RunE: func(cmd *cobra.Command, args []string) error <span class="cov8" title="1">{
+                rulesContent, err := os.Open(c.RulesFile)
+                if err != nil </span><span class="cov8" title="1">{
+                        return fmt.Errorf("opening file: %v", err)
+                }</span>
+                <span class="cov8" title="1">ruleSet, err := rules.NewRuleSetFromFile(rulesContent)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("unable to open rules file: %v", err)
+                }</span>
+                <span class="cov8" title="1">ipt, err := iptables.NewIPTablesInstance()
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("unable to get iptables instance: %v", err)
+                }</span>
+
+                <span class="cov8" title="1">g := new(errgroup.Group)
+                rulesFileIsValid := true
+
+                g.SetLimit(10)
+                for _, rule := range ruleSet.Rules </span><span class="cov8" title="1">{
+                        r := &amp;rule
+                        g.Go(func() error </span><span class="cov8" title="1">{
+                                err := ipt.ValidateForward(r)
+                                if err != nil </span><span class="cov8" title="1">{
+                                        rulesFileIsValid = false
+                                }</span>
+                                <span class="cov8" title="1">return err</span>
+                        })
+                }
+
+                <span class="cov8" title="1">if err := g.Wait(); err != nil </span><span class="cov8" title="1">{
+                        return fmt.Errorf("validating rule: %v", err)
+                }</span>
+
+                <span class="cov8" title="1">if rulesFileIsValid </span><span class="cov8" title="1">{
+                        for ruleId, rule := range ruleSet.Rules </span><span class="cov8" title="1">{
+                                rule := rule
+                                if err := ipt.CreateForward(&amp;rule); err != nil </span><span class="cov0" title="0">{
+                                        return fmt.Errorf("applying rule (%s): %v", ruleId, err)
+                                }</span>
+                                <span class="cov8" title="1">if err := hooks.RunOnCreate(&amp;rule); err != nil </span><span class="cov8" title="1">{
+                                        if !continueOnHookFail </span><span class="cov8" title="1">{
+                                                return fmt.Errorf("on-create hook for rule (%s): %v", ruleId, err)
+                                        }</span>
+                                        <span class="cov8" title="1">fmt.Fprintf(os.Stderr, "ignoring on-create hook failure for rule (%s): %v\n", ruleId, err)</span>
+                                }
+                        }
+                }
+                <span class="cov8" title="1">return nil</span>
+        },
+}
+
+func init() <span class="cov8" title="1">{
+        rootCmd.AddCommand(applyCmd)
+
+        applyCmd.Flags().StringVarP(&amp;c.RulesFile, "file", "f", "rules.yml", "rules file")
+        applyCmd.Flags().BoolVar(&amp;continueOnHookFail, "continue-on-hook-fail", false, "continue execution when a rule hook fails instead of exiting non-zero")
+}</span>
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+
+        c "github.com/alegrey91/fwdctl/internal/constants"
+        iptables "github.com/alegrey91/fwdctl/pkg/iptables"
+        "github.com/spf13/cobra"
+)
+
+var (
+        iface string
+        proto string
+        dport int
+        saddr string
+        sport int
+)
+
+// createCmd represents the create command
+var createCmd = &amp;cobra.Command{
+        Use:        "create",
+        Aliases:    []string{"add"},
+        SuggestFor: []string{},
+        Short:      "Create forward using IPTables util",
+        Long: `Create forward rule using IPTables util under the hood.
+This is really useful in case you need to forward
+the traffic from an internal virtual machine inside
+your hypervisor, to external.
+
+   +----------------------------+
+   |              +-----------+ |
+   |              |           | |
+   |        +-----+:80  VM    | |
+   |        |     |           | |
+   =:3000&lt;--+     +-----------+ |
+   |         Hypervisor         |
+   +----------------------------+
+`,
+        Example: c.ProgramName + " create -d 3000 -s 192.168.199.105 -p 80",
+        RunE: func(cmd *cobra.Command, args []string) error <span class="cov8" title="1">{
+                ipt, err := iptables.NewIPTablesInstance()
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("unable to get iptables instance: %v", err)
+                }</span>
+                <span class="cov8" title="1">rule := iptables.NewRule(iface, proto, dport, saddr, sport)
+                if err := ipt.CreateForward(rule); err != nil</span><span class="cov0" title="0">{
+                        return fmt.Errorf("creating new rule: %v", err)
+                }</span>
+                <span class="cov8" title="1">return nil</span>
+        },
+}
+
+func init() <span class="cov8" title="1">{
+        rootCmd.AddCommand(createCmd)
+
+        createCmd.Flags().StringVarP(&amp;iface, "interface", "i", "lo", "interface name")
+        createCmd.Flags().StringVarP(&amp;proto, "proto", "P", "tcp", "protocol")
+
+        createCmd.Flags().IntVarP(&amp;dport, "destination-port", "d", 0, "destination port")
+        _ = createCmd.MarkFlagRequired("destination-port")
+
+        createCmd.Flags().StringVarP(&amp;saddr, "source-address", "s", "", "source address")
+        _ = createCmd.MarkFlagRequired("source-address")
+
+        createCmd.Flags().IntVarP(&amp;sport, "source-port", "p", 0, "source port")
+        _ = createCmd.MarkFlagRequired("source-port")
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">/*
+Copyright © 2023 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "github.com/spf13/cobra"
+)
+
+// daemonCmd represents the daemon command
+var daemonCmd = &amp;cobra.Command{
+        Use:   "daemon",
+        Short: "Run fwdctl as deamon",
+        Run: func(cmd *cobra.Command, args []string) <span class="cov8" title="1">{
+                _ = cmd.Help()
+        }</span>,
+}
+
+func init() <span class="cov8" title="1">{
+        rootCmd.AddCommand(daemonCmd)
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+        "os"
+
+        c "github.com/alegrey91/fwdctl/internal/constants"
+        "github.com/alegrey91/fwdctl/internal/daemon"
+        iptables "github.com/alegrey91/fwdctl/pkg/iptables"
+        "github.com/spf13/cobra"
+)
+
+// daemonStartCmd represents the daemon command
+var daemonStartCmd = &amp;cobra.Command{
+        Use:   "start",
+        Short: "Start fwdctl daemon",
+        Long:  ``,
+        RunE: func(cmd *cobra.Command, args []string) error<span class="cov8" title="1">{
+                ipt, err := iptables.NewIPTablesInstance()
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("unable to get iptables instance: %v", err)
+                }</span>
+                <span class="cov8" title="1">rulesFile, err := cmd.Flags().GetString("file")
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("unable to read from flag: %v", err)
+                }</span>
+                <span class="cov8" title="1">continueOnHookFail, err := cmd.Flags().GetBool("continue-on-hook-fail")
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("unable to read from flag: %v", err)
+                }</span>
+                <span class="cov8" title="1">if res := daemon.Start(ipt, rulesFile, continueOnHookFail); res != 0 </span><span class="cov8" title="1">{
+                        os.Exit(1)
+                }</span>
+                <span class="cov0" title="0">return nil</span>
+        },
+}
+
+func init() <span class="cov8" title="1">{
+        daemonCmd.AddCommand(daemonStartCmd)
+        daemonStartCmd.Flags().StringVarP(&amp;c.RulesFile, "file", "f", "rules.yml", "rules file")
+        daemonStartCmd.Flags().Bool("continue-on-hook-fail", false, "continue execution when a rule hook fails instead of shutting down")
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+
+        "github.com/alegrey91/fwdctl/internal/daemon"
+        "github.com/spf13/cobra"
+)
+
+// daemonStopCmd represents the daemon command
+var daemonStopCmd = &amp;cobra.Command{
+        Use:   "stop",
+        Short: "Stop fwdctl daemon",
+        Long:  ``,
+        Run: func(cmd *cobra.Command, args []string) <span class="cov8" title="1">{
+                fmt.Println("stopping daemon")
+                daemon.Stop()
+        }</span>,
+}
+
+func init() <span class="cov8" title="1">{
+        daemonCmd.AddCommand(daemonStopCmd)
+
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+        "os"
+
+        //"os"
+
+        c "github.com/alegrey91/fwdctl/internal/constants"
+        "github.com/alegrey91/fwdctl/internal/hooks"
+        "github.com/alegrey91/fwdctl/internal/rules"
+        iptables "github.com/alegrey91/fwdctl/pkg/iptables"
+        "github.com/spf13/cobra"
+)
+
+var (
+        ruleId int
+        file   string
+)
+
+// deleteCmd represents the delete command
+var deleteCmd = &amp;cobra.Command{
+        Use:     "delete",
+        Aliases: []string{"rm"},
+        Short:   "Delete forward",
+        Long: `Delete forward by passing a rule file or rule id.
+`,
+        Example: c.ProgramName + " delete -n 2",
+        RunE: func(cmd *cobra.Command, args []string) error <span class="cov8" title="1">{
+                ipt, err := iptables.NewIPTablesInstance()
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("unable to get iptables instance: %v", err)
+                }</span>
+                // Delete rule number
+                <span class="cov8" title="1">if cmd.Flags().Lookup("id").Changed </span><span class="cov8" title="1">{
+                        if err := ipt.DeleteForwardById(ruleId); err != nil </span><span class="cov0" title="0">{
+                                return fmt.Errorf("delete forward by ID: %v", err)
+                        }</span>
+                        <span class="cov8" title="1">return nil</span>
+                }
+
+                // Loop over file content and delete rule one-by-one.
+                <span class="cov8" title="1">if cmd.Flags().Lookup("file").Changed </span><span class="cov8" title="1">{
+                        if err := deleteFromFile(ipt, file); err != nil </span><span class="cov8" title="1">{
+                                return fmt.Errorf("delete from file: %v", err)
+                        }</span>
+                        <span class="cov8" title="1">return nil</span>
+                }
+
+                <span class="cov8" title="1">if cmd.Flags().Lookup("all").Changed </span><span class="cov8" title="1">{
+                        if err := ipt.DeleteAllForwards();err != nil </span><span class="cov0" title="0">{
+                                return fmt.Errorf("delete all forwards: %v", err)
+                        }</span>
+                        <span class="cov8" title="1">return nil</span>
+                }
+
+                <span class="cov8" title="1">if err = deleteFromFile(ipt, file);err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("delete from file: %v", err)
+                }</span>
+                <span class="cov8" title="1">return nil</span>
+        },
+}
+
+func init() <span class="cov8" title="1">{
+        rootCmd.AddCommand(deleteCmd)
+
+        deleteCmd.Flags().IntVarP(&amp;ruleId, "id", "n", 0, "delete rules through ID")
+        deleteCmd.Flags().StringVarP(&amp;file, "file", "f", "rules.yml", "delete rules through file")
+        deleteCmd.Flags().BoolP("all", "a", false, "delete all rules")
+        deleteCmd.Flags().BoolVar(&amp;continueOnHookFail, "continue-on-hook-fail", false, "continue execution when a rule hook fails instead of exiting non-zero")
+        deleteCmd.MarkFlagsMutuallyExclusive("id", "file", "all")
+}</span>
+
+func deleteFromFile(ipt *iptables.IPTablesInstance, file string) error <span class="cov8" title="1">{
+        rulesContent, err := os.Open(file)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("error opening file: %v", err)
+        }</span>
+        <span class="cov8" title="1">rulesFile, err := rules.NewRuleSetFromFile(rulesContent)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error instantiating ruleset from file: %v", err)
+        }</span>
+        <span class="cov8" title="1">for _, rule := range rulesFile.Rules </span><span class="cov8" title="1">{
+                rule := rule
+                err := ipt.DeleteForwardByRule(&amp;rule)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("error deleting rule [%s %s %d %s %d]: %v", rule.Iface, rule.Proto, rule.Dport, rule.Saddr, rule.Sport, err)
+                }</span>
+                <span class="cov8" title="1">if err := hooks.RunOnDelete(&amp;rule); err != nil </span><span class="cov8" title="1">{
+                        if !continueOnHookFail </span><span class="cov8" title="1">{
+                                return fmt.Errorf("on-delete hook for rule [%s %s %d %s %d]: %v", rule.Iface, rule.Proto, rule.Dport, rule.Saddr, rule.Sport, err)
+                        }</span>
+                        <span class="cov8" title="1">fmt.Fprintf(os.Stderr, "ignoring on-delete hook failure for rule [%s %s %d %s %d]: %v\n", rule.Iface, rule.Proto, rule.Dport, rule.Saddr, rule.Sport, err)</span>
+                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+
+        "github.com/spf13/cobra"
+)
+
+var outputFile string
+
+// generateCmd represents the generate command
+var generateCmd = &amp;cobra.Command{
+        Use:     "generate",
+        Aliases: []string{"gen"},
+        Short:   "Generates templated files",
+        Long: `Generates templated file for fwdtcl
+`,
+        RunE: func(cmd *cobra.Command, args []string) error <span class="cov0" title="0">{
+                fmt.Println(cmd.Help())
+                return nil
+        }</span>,
+}
+
+func init() <span class="cov8" title="1">{
+        rootCmd.AddCommand(generateCmd)
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+
+        "github.com/spf13/cobra"
+
+        "github.com/alegrey91/fwdctl/internal/template"
+        rt "github.com/alegrey91/fwdctl/internal/template/rules_template"
+)
+
+// generateRulesCmd represents the generateRules command
+var generateRulesCmd = &amp;cobra.Command{
+        Use:   "rules",
+        Short: "Generates empty rules file",
+        Long: `Generates empty rules file
+`,
+        RunE: func(cmd *cobra.Command, args []string) error <span class="cov0" title="0">{
+                rules := rt.NewRules()
+                if err := template.GenerateTemplate(rules, outputFile); err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("generating template: %w", err)
+                }</span>
+                <span class="cov0" title="0">return nil</span>
+        },
+}
+
+func init() <span class="cov8" title="1">{
+        generateCmd.AddCommand(generateRulesCmd)
+
+        generateRulesCmd.PersistentFlags().StringVarP(&amp;outputFile, "output-path", "O", "", "output path")
+        _ = generateRulesCmd.MarkPersistentFlagRequired("output-path")
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+
+        c "github.com/alegrey91/fwdctl/internal/constants"
+        "github.com/alegrey91/fwdctl/internal/template"
+        st "github.com/alegrey91/fwdctl/internal/template/systemd_template"
+        "github.com/spf13/cobra"
+)
+
+var installationPath string
+var serviceType string
+
+// generateSystemdCmd represents the generateSystemd command
+var generateSystemdCmd = &amp;cobra.Command{
+        Use:   "systemd",
+        Short: "Generates systemd service file",
+        Long: `Generates systemd service file to run fwdctl at boot
+`,
+        RunE: func(cmd *cobra.Command, args []string) error <span class="cov0" title="0">{
+                systemd, err := st.NewSystemdService(serviceType, installationPath, c.RulesFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("cannot create systemd service: %v", err)
+                }</span>
+
+                <span class="cov0" title="0">if err = template.GenerateTemplate(systemd, outputFile); err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("generating templated file: %v", err)
+                }</span>
+                <span class="cov0" title="0">return nil</span>
+        },
+}
+
+func init() <span class="cov8" title="1">{
+        generateCmd.AddCommand(generateSystemdCmd)
+
+        generateSystemdCmd.Flags().StringVarP(&amp;installationPath, "installation-path", "p", "/usr/local/bin", "fwdctl installation path")
+        generateSystemdCmd.Flags().StringVarP(&amp;c.RulesFile, "file", "f", "rules.yml", "rules file path")
+        generateSystemdCmd.Flags().StringVarP(&amp;serviceType, "type", "t", "oneshot", "systemd service type [oneshot, fork]")
+
+        generateSystemdCmd.PersistentFlags().StringVarP(&amp;outputFile, "output-path", "O", "", "output path")
+        _ = generateSystemdCmd.MarkPersistentFlagRequired("output-path")
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+
+        c "github.com/alegrey91/fwdctl/internal/constants"
+        "github.com/alegrey91/fwdctl/internal/printer"
+        iptables "github.com/alegrey91/fwdctl/pkg/iptables"
+        "github.com/spf13/cobra"
+)
+
+var (
+        format string
+)
+
+// listCmd represents the list command
+var listCmd = &amp;cobra.Command{
+        Use:     "list",
+        Aliases: []string{"ls"},
+        Short:   "List forwards",
+        Long:    `List forwards made with iptables`,
+        Example: c.ProgramName + "list -o table",
+        RunE: func(cmd *cobra.Command, args []string) error<span class="cov8" title="1">{
+                ipt, err := iptables.NewIPTablesInstance()
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("getting iptables instance: %v", err)
+                }</span>
+                <span class="cov8" title="1">ruleList, err := ipt.ListForward(format)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("listing rules: %v", err)
+                }</span>
+
+                <span class="cov8" title="1">p := printer.NewPrinter(format)
+                if err = p.PrintResult(ruleList);err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("printing result: %v", err)
+                }</span>
+                <span class="cov8" title="1">return nil</span>
+        },
+}
+
+func init() <span class="cov8" title="1">{
+        rootCmd.AddCommand(listCmd)
+
+        listCmd.Flags().StringVarP(&amp;format, "output", "o", "table", "output format [table]")
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+        "os"
+
+        "github.com/spf13/cobra"
+)
+
+// rootCmd represents the base command when called without any subcommands
+var rootCmd = &amp;cobra.Command{
+        Use:   "fwdctl",
+        Short: "fwdctl is a simple and intuitive CLI to manage IPTables forwards",
+        Long:  ``,
+        // Uncomment the following line if your bare application
+        // has an action associated with it:
+        //        Run: func(cmd *cobra.Command, args []string) { },
+}
+
+// Execute adds all child commands to the root command and sets flags appropriately.
+// This is called by main.main(). It only needs to happen once to the rootCmd.
+func Execute() <span class="cov8" title="1">{
+        if err := rootCmd.Execute(); err != nil </span><span class="cov8" title="1">{
+                fmt.Println(err)
+                os.Exit(1)
+        }</span>
+}
+
+func init() <span class="cov8" title="1">{
+        cobra.OnInitialize(initConfig)
+}</span>
+
+// initConfig reads in config file and ENV variables if set.
+func initConfig() {<span class="cov8" title="1">
+}</span>
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package cmd
+
+import (
+        "fmt"
+
+        c "github.com/alegrey91/fwdctl/internal/constants"
+        "github.com/spf13/cobra"
+)
+
+// versionCmd represents the version command
+var versionCmd = &amp;cobra.Command{
+        Use:   "version",
+        Short: "A brief description of your command",
+        Long: `A longer description that spans multiple lines and likely contains examples
+and usage of using your command. For example:
+
+Cobra is a CLI library for Go that empowers applications.
+This application is a tool to generate the needed files
+to quickly create a Cobra application.`,
+        Run: func(cmd *cobra.Command, args []string) <span class="cov8" title="1">{
+                fmt.Printf("%s\n", c.Version)
+        }</span>,
+}
+
+func init() <span class="cov8" title="1">{
+        rootCmd.AddCommand(versionCmd)
+}</span>
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package daemon
+
+import (
+        "log"
+        "os"
+        "os/signal"
+        "sync"
+        "syscall"
+
+        "github.com/alegrey91/fwdctl/internal/hooks"
+        "github.com/alegrey91/fwdctl/internal/rules"
+        "github.com/alegrey91/fwdctl/pkg/iptables"
+        "github.com/fsnotify/fsnotify"
+        "github.com/spf13/viper"
+)
+
+var (
+        infoLogger  *log.Logger
+        errorLogger *log.Logger
+)
+
+func init() <span class="cov8" title="1">{
+        // Initialize different loggers
+        infoLogger = log.New(os.Stdout, "INFO: ", log.Ldate|log.Ltime|log.Lshortfile)
+        errorLogger = log.New(os.Stderr, "ERROR: ", log.Ldate|log.Ltime|log.Lshortfile)
+}</span>
+
+// Print daemon banner
+func banner() string <span class="cov8" title="1">{
+        return `
+┌─┐┬ ┬┌┬┐┌─┐┌┬┐┬  
+├┤ │││ │││   │ │  
+└  └┴┘─┴┘└─┘ ┴ ┴─┘
+┌┬┐┌─┐┌─┐┌┬┐┌─┐┌┐┌
+ ││├─┤├┤ ││││ ││││
+─┴┘┴ ┴└─┘┴ ┴└─┘┘└┘`
+}</span>
+
+// Start run fwdctl in daemon mode
+// The flow has the following steps:
+// - Open the rules file
+// - Create all the defined forwards (running their on-create hooks)
+// - Start listening on rules file changes
+// - When file changes:
+//   - Calculate the Diff between old and new ruleset
+//   - Delete unwanted forwards (running their on-delete hooks)
+//   - Create wanted forwards (running their on-create hooks)
+//
+// - Listen for SIGTERM signals to gracefuly shutdown
+// - When SIGTERM signal occurs:
+//   - Delete all the applied forwards (running their on-delete hooks)
+//   - Shutdown the daemon
+//
+// When a hook fails and continueOnHookFail is false, the daemon logs the
+// error, tears down its forwards and exits non-zero. When it is true, the
+// failure is only logged and the daemon keeps running.
+func Start(ipt *iptables.IPTablesInstance, rulesFile string, continueOnHookFail bool) int <span class="cov8" title="1">{
+        infoLogger.Println(banner())
+
+        err := createPidFile()
+        if err != nil </span><span class="cov0" title="0">{
+                errorLogger.Println(err)
+                return 1
+        }</span>
+        <span class="cov8" title="1">defer func() </span><span class="cov8" title="1">{
+                err = removePidFile()
+        }</span>()
+        <span class="cov8" title="1">infoLogger.Println("PID file created")
+
+        // preparing rule set from rules file
+        rulesContent, err := os.Open(rulesFile)
+        if err != nil </span><span class="cov8" title="1">{
+                errorLogger.Printf("error opening file: %v", err)
+                return 1
+        }</span>
+        <span class="cov0" title="0">ruleSet, err := rules.NewRuleSetFromFile(rulesContent)
+        if err != nil </span><span class="cov0" title="0">{
+                errorLogger.Println(err)
+                return 1
+        }</span>
+
+        // mu guards ruleSet, shared between the config-change watcher and the
+        // SIGTERM handler.
+        <span class="cov0" title="0">var mu sync.Mutex
+
+        // hookFailed reports a hook error according to the failure policy.
+        // It returns true when the daemon must shut down (policy is to fail
+        // and a hook did fail).
+        hookFailed := func(err error) bool </span><span class="cov0" title="0">{
+                if err == nil </span><span class="cov0" title="0">{
+                        return false
+                }</span>
+                <span class="cov0" title="0">if continueOnHookFail </span><span class="cov0" title="0">{
+                        infoLogger.Printf("ignoring hook failure: %v", err)
+                        return false
+                }</span>
+                <span class="cov0" title="0">errorLogger.Printf("hook failed: %v", err)
+                return true</span>
+        }
+
+        // shutdown removes every applied forward, running each on-delete hook.
+        <span class="cov0" title="0">shutdown := func() </span><span class="cov0" title="0">{
+                mu.Lock()
+                defer mu.Unlock()
+                for _, rule := range ruleSet.Rules </span><span class="cov0" title="0">{
+                        rule := rule
+                        if err := ipt.DeleteForwardByRule(&amp;rule); err != nil </span><span class="cov0" title="0">{
+                                errorLogger.Println(err)
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">hookFailed(hooks.RunOnDelete(&amp;rule))</span>
+                }
+        }
+
+        // apply all the rules present in rulesFile
+        <span class="cov0" title="0">for ruleId, rule := range ruleSet.Rules </span><span class="cov0" title="0">{
+                rule := rule
+                err = ipt.CreateForward(&amp;rule)
+                if err != nil </span><span class="cov0" title="0">{
+                        infoLogger.Printf("rule %s - %v\n", ruleId, err)
+                        continue</span>
+                }
+                <span class="cov0" title="0">if hookFailed(hooks.RunOnCreate(&amp;rule)) </span><span class="cov0" title="0">{
+                        shutdown()
+                        return 1
+                }</span>
+        }
+        <span class="cov0" title="0">infoLogger.Println("rules from file have been applied")
+
+        // preparing viper module to manage rules file
+        v := viper.New()
+        v.SetConfigFile(rulesFile)
+        v.OnConfigChange(func(e fsnotify.Event) </span><span class="cov0" title="0">{
+                infoLogger.Println("configuration has changed")
+                rulesContent, err := os.Open(rulesFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        errorLogger.Printf("error opening file: %v", err)
+                        return
+                }</span>
+                <span class="cov0" title="0">newRuleSet, err := rules.NewRuleSetFromFile(rulesContent)
+                if err != nil </span><span class="cov0" title="0">{
+                        errorLogger.Println(err)
+                        return
+                }</span>
+                <span class="cov0" title="0">mu.Lock()
+                defer mu.Unlock()
+                rsd := rules.Diff(ruleSet, newRuleSet)
+                // delete all the rules to be removed
+                for _, rule := range rsd.ToRemove </span><span class="cov0" title="0">{
+                        err = ipt.DeleteForwardByRule(rule)
+                        if err != nil </span><span class="cov0" title="0">{
+                                errorLogger.Println(err)
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">hookFailed(hooks.RunOnDelete(rule))</span>
+                }
+                // create all the rules to be added
+                <span class="cov0" title="0">for _, rule := range rsd.ToAdd </span><span class="cov0" title="0">{
+                        err = ipt.CreateForward(rule)
+                        if err != nil </span><span class="cov0" title="0">{
+                                errorLogger.Println(err)
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">hookFailed(hooks.RunOnCreate(rule))</span>
+                }
+                // set the new rule set as the current one
+                <span class="cov0" title="0">ruleSet = newRuleSet</span>
+        })
+        <span class="cov0" title="0">v.WatchConfig()
+
+        sigChnl := make(chan os.Signal, 1)
+        signal.Notify(sigChnl, syscall.SIGTERM)
+        exitcChnl := make(chan bool, 1)
+
+        go func() </span><span class="cov0" title="0">{
+                for </span><span class="cov0" title="0">{
+                        select </span>{
+                        case &lt;-sigChnl:<span class="cov0" title="0">
+                                // flush rules before exit, running on-delete hooks
+                                shutdown()
+                                infoLogger.Println("daemon stopped")
+                                exitcChnl &lt;- true</span>
+                        default:<span class="cov0" title="0">
+                                continue</span>
+                        }
+                }
+        }()
+        <span class="cov0" title="0">&lt;-exitcChnl
+        return 0</span>
+}
+
+// Stop send a SIGTERM signal to the daemon process
+func Stop() <span class="cov8" title="1">{
+        infoLogger.Println("stopping daemon")
+        pid, err := readPidFile()
+        if err != nil </span><span class="cov0" title="0">{
+                errorLogger.Println(err)
+        }</span>
+        <span class="cov8" title="1">err = syscall.Kill(pid, syscall.SIGTERM)
+        if err != nil </span><span class="cov0" title="0">{
+                errorLogger.Println(err)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package daemon
+
+import (
+        "os"
+        "strconv"
+)
+
+var (
+        pidFilePath = "/tmp/fwdctl.pid"
+)
+
+// Create PID file
+func createPidFile() error <span class="cov8" title="1">{
+        pid := []byte(strconv.Itoa(os.Getpid()))
+        err := os.WriteFile(pidFilePath, pid, 0644)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Retrieve PID by reading file content
+func readPidFile() (int, error) <span class="cov8" title="1">{
+        pidB, err := os.ReadFile(pidFilePath)
+        if err != nil </span><span class="cov0" title="0">{
+                return 0, err
+        }</span>
+        <span class="cov8" title="1">pid, err := strconv.Atoi(string(pidB))
+        if err != nil </span><span class="cov0" title="0">{
+                return 0, err
+        }</span>
+        <span class="cov8" title="1">return pid, nil</span>
+}
+
+// Remove PID file
+func removePidFile() error <span class="cov8" title="1">{
+        err := os.Remove(pidFilePath)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">// Package hooks runs the optional commands associated with a rule's
+// create/delete lifecycle events. Commands are executed through "sh -c",
+// so they support arguments, pipes and shell expansion. The rule's fields
+// are injected as FWDCTL_* environment variables on top of fwdctl's own
+// environment.
+package hooks
+
+import (
+        "fmt"
+        "os"
+        "os/exec"
+        "strings"
+
+        "github.com/alegrey91/fwdctl/pkg/iptables"
+)
+
+// Run executes command through "sh -c", inheriting fwdctl's stdout/stderr.
+// The given env entries (KEY=VALUE) are appended to fwdctl's environment.
+// An empty command is a no-op and returns nil. A non-nil error is returned
+// only when the command was run and exited non-zero.
+func Run(command string, env []string) error <span class="cov8" title="1">{
+        if strings.TrimSpace(command) == "" </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        // #nosec G204 -- hooks come from the root-owned rules file and are
+        // intentionally executed as a shell command with arguments.
+        <span class="cov8" title="1">cmd := exec.Command("sh", "-c", command)
+        cmd.Env = append(os.Environ(), env...)
+        cmd.Stdout = os.Stdout
+        cmd.Stderr = os.Stderr
+        if err := cmd.Run(); err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("hook %q failed: %w", command, err)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// RunOnCreate runs the rule's on-create hook, if any.
+func RunOnCreate(rule *iptables.Rule) error <span class="cov8" title="1">{
+        if rule == nil || rule.Hooks == nil </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">return Run(rule.Hooks.OnCreate, rule.HookEnv())</span>
+}
+
+// RunOnDelete runs the rule's on-delete hook, if any.
+func RunOnDelete(rule *iptables.Rule) error <span class="cov8" title="1">{
+        if rule == nil || rule.Hooks == nil </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">return Run(rule.Hooks.OnDelete, rule.HookEnv())</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package printer
+
+import (
+        "encoding/json"
+        "fmt"
+
+        "github.com/alegrey91/fwdctl/internal/rules"
+        "github.com/alegrey91/fwdctl/pkg/iptables"
+)
+
+type Json struct {
+}
+
+func NewJson() *Json <span class="cov8" title="1">{
+        return &amp;Json{}
+}</span>
+
+func (j *Json) PrintResult(ruleList map[int]string) error <span class="cov8" title="1">{
+        rules := rules.NewRuleSet()
+        for _, rule := range ruleList </span><span class="cov8" title="1">{
+                jsonRule, err := iptables.ExtractRuleInfo(rule)
+                if err != nil </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">rules.Add(*jsonRule)</span>
+        }
+        <span class="cov8" title="1">val, err := json.MarshalIndent(rules.Rules, "", "    ")
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">fmt.Println(string(val))
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package printer
+
+type Printer interface {
+        PrintResult(ruleList map[int]string) error
+}
+
+func NewPrinter(printFormat string) Printer <span class="cov8" title="1">{
+        switch printFormat </span>{
+        case "table":<span class="cov8" title="1">
+                return NewTable()</span>
+        case "json":<span class="cov8" title="1">
+                return NewJson()</span>
+        case "yaml":<span class="cov8" title="1">
+                return NewYaml()</span>
+        default:<span class="cov0" title="0">
+                return NewTable()</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package printer
+
+import (
+        "fmt"
+        "os"
+
+        "github.com/alegrey91/fwdctl/pkg/iptables"
+        "github.com/olekukonko/tablewriter"
+)
+
+type Table struct {
+}
+
+func NewTable() *Table <span class="cov8" title="1">{
+        return &amp;Table{}
+}</span>
+
+func (t *Table) PrintResult(ruleList map[int]string) error <span class="cov8" title="1">{
+        table := tablewriter.NewWriter(os.Stdout)
+        table.SetHeader([]string{"number", "interface", "protocol", "external port", "internal ip", "internal port"})
+        for ruleId, rule := range ruleList </span><span class="cov8" title="1">{
+                tabRule, err := iptables.ExtractRuleInfo(rule)
+                if err != nil </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">tabRow := []string{
+                        fmt.Sprintf("%d", ruleId),
+                        tabRule.Iface,
+                        tabRule.Proto,
+                        fmt.Sprintf("%d", tabRule.Dport),
+                        tabRule.Saddr,
+                        fmt.Sprintf("%d", tabRule.Sport),
+                }
+                table.Append(tabRow)</span>
+        }
+        <span class="cov8" title="1">table.Render()
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package printer
+
+import (
+        "fmt"
+
+        yaml "gopkg.in/yaml.v3"
+
+        "github.com/alegrey91/fwdctl/internal/rules"
+        "github.com/alegrey91/fwdctl/pkg/iptables"
+)
+
+type Yaml struct {
+}
+
+func NewYaml() *Yaml <span class="cov8" title="1">{
+        return &amp;Yaml{}
+}</span>
+
+func (y *Yaml) PrintResult(ruleList map[int]string) error <span class="cov8" title="1">{
+        rules := rules.NewRuleSet()
+        for _, rule := range ruleList </span><span class="cov8" title="1">{
+                jsonRule, err := iptables.ExtractRuleInfo(rule)
+                if err != nil </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+
+                <span class="cov8" title="1">rules.Add(*jsonRule)</span>
+        }
+        <span class="cov8" title="1">val, err := yaml.Marshal(rules.Rules)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">fmt.Println(string(val))
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package rules
+
+import (
+        "crypto/md5"
+        "encoding/hex"
+        "fmt"
+        "io"
+
+        "github.com/alegrey91/fwdctl/pkg/iptables"
+        "gopkg.in/yaml.v2"
+)
+
+func NewRuleSet() *RuleSet <span class="cov8" title="1">{
+        return &amp;RuleSet{
+                Rules: make(map[string]iptables.Rule),
+        }
+}</span>
+
+// NewRuleSet return the struct that contains informations about rules
+func NewRuleSetFromFile(file io.Reader) (*RuleSet, error) <span class="cov8" title="1">{
+        // Read rules from file
+        rulesFile, err := io.ReadAll(file)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("error reading file: %v", err)
+        }</span>
+
+        // Retrieve rules to fill RuleSet
+        <span class="cov8" title="1">rules := supportRuleSet{}
+        err = yaml.Unmarshal(rulesFile, &amp;rules)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("error unmarshaling content: %v", err)
+        }</span>
+
+        // Fill RuleSet with rules taken from file
+        <span class="cov8" title="1">rs := NewRuleSet()
+        for _, rule := range rules.Rules </span><span class="cov8" title="1">{
+                ruleHash := hash(rule)
+                rs.Rules[ruleHash] = rule
+        }</span>
+        <span class="cov8" title="1">return rs, nil</span>
+}
+
+func hash(rule iptables.Rule) string <span class="cov8" title="1">{
+        md5.New()
+        ruleString := fmt.Sprintf("%s%s%d%s%d",
+                rule.Iface,
+                rule.Proto,
+                rule.Dport,
+                rule.Saddr,
+                rule.Sport,
+        )
+        hash := md5.Sum([]byte(ruleString))
+        return hex.EncodeToString(hash[:])
+}</span>
+
+func (rs *RuleSet) GetHash(rule iptables.Rule) string <span class="cov0" title="0">{
+        return hash(rule)
+}</span>
+
+func (rs *RuleSet) Add(rule iptables.Rule) <span class="cov8" title="1">{
+        ruleHash := hash(rule)
+        rs.Rules[ruleHash] = rule
+}</span>
+
+func (rs *RuleSet) Remove(ruleHash string) <span class="cov0" title="0">{
+        delete(rs.Rules, ruleHash)
+}</span>
+
+type RuleSetDiff struct {
+        ToRemove []*iptables.Rule
+        ToAdd    []*iptables.Rule
+}
+
+// Diff method returns a *RuleSetDiff struct.
+// It contains a list of Rule(s) to be added / remove
+// in order to achieve the new RuleSet state.
+func Diff(oldRS, newRS *RuleSet) *RuleSetDiff <span class="cov8" title="1">{
+        ruleSetDiff := &amp;RuleSetDiff{}
+        // loop over old rules set, to find rules to be removed
+        for hash := range oldRS.Rules </span><span class="cov8" title="1">{
+                // if key in oldRules is not present in rs,
+                // then the old rule must be removed
+                if _, ok := newRS.Rules[hash]; !ok </span><span class="cov8" title="1">{
+                        rule := oldRS.Rules[hash]
+                        ruleSetDiff.ToRemove = append(ruleSetDiff.ToRemove, &amp;rule)
+                }</span>
+        }
+        // loop over new rules set, to find rules to be added
+        <span class="cov8" title="1">for hash := range newRS.Rules </span><span class="cov8" title="1">{
+                // if key in rs in not present in oldRs,
+                // then the new rule must be added
+                if _, ok := oldRS.Rules[hash]; !ok </span><span class="cov8" title="1">{
+                        rule := newRS.Rules[hash]
+                        ruleSetDiff.ToAdd = append(ruleSetDiff.ToAdd, &amp;rule)
+                }</span>
+        }
+        <span class="cov8" title="1">return ruleSetDiff</span>
+}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package rules_template
+
+import (
+        _ "embed"
+)
+
+//go:embed rules.yml.tpl
+var rulesTemplate string
+var rulesTemplateName = "rules"
+var rulesFileName = "rules.yml"
+
+type Rule struct {
+}
+
+func NewRules() *Rule <span class="cov0" title="0">{
+        return &amp;Rule{}
+}</span>
+
+func (r *Rule) GetTemplateStruct() interface{} <span class="cov0" title="0">{
+        return r
+}</span>
+
+func (r *Rule) GetFileContent() string <span class="cov0" title="0">{
+        return rulesTemplate
+}</span>
+
+func (r *Rule) GetTemplateName() string <span class="cov0" title="0">{
+        return rulesTemplateName
+}</span>
+
+func (r *Rule) GetFileName() string <span class="cov0" title="0">{
+        return rulesFileName
+}</span>
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package systemd_template
+
+import (
+        _ "embed"
+        "errors"
+        "fmt"
+        "os"
+        "path/filepath"
+)
+
+//go:embed fwdctl.service.tpl
+var systemdTemplate string
+var systemdTemplateName = "systemd"
+var systemdFileName = "fwdctl.service"
+var allowedServiceTypes = [2]string{"oneshot", "fork"}
+
+type SystemdService struct {
+        ServiceType      string
+        InstallationPath string
+        RulesFile        string
+}
+
+func serviceTypeAllowed(st string) bool <span class="cov8" title="1">{
+        for _, ast := range allowedServiceTypes </span><span class="cov8" title="1">{
+                if ast == st </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov8" title="1">return false</span>
+}
+
+func NewSystemdService(serviceType, installationPath, rulesFile string) (*SystemdService, error) <span class="cov8" title="1">{
+        // checks for systemd service type
+        if !serviceTypeAllowed(serviceType) </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("service type is not allowed: %s", serviceType)
+        }</span>
+        // checks for installation path
+        <span class="cov8" title="1">if !filepath.IsAbs(installationPath) </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("installation path is not absolute: %s", installationPath)
+        }</span>
+        <span class="cov8" title="1">if _, err := os.Stat(installationPath); errors.Is(err, os.ErrNotExist) </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("installation path does not exist: %s", installationPath)
+        }</span>
+        // checks for rules file
+        <span class="cov8" title="1">if !filepath.IsAbs(rulesFile) </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("rules file path is not absolute: %s", rulesFile)
+        }</span>
+        <span class="cov8" title="1">if _, err := os.Stat(rulesFile); errors.Is(err, os.ErrNotExist) </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("rules file path does not exist: %s", rulesFile)
+        }</span>
+
+        <span class="cov8" title="1">return &amp;SystemdService{
+                ServiceType:      serviceType,
+                InstallationPath: installationPath,
+                RulesFile:        rulesFile,
+        }, nil</span>
+}
+
+func (s *SystemdService) GetTemplateStruct() interface{} <span class="cov0" title="0">{
+        return s
+}</span>
+
+func (s *SystemdService) GetFileContent() string <span class="cov0" title="0">{
+        return systemdTemplate
+}</span>
+
+func (s *SystemdService) GetTemplateName() string <span class="cov0" title="0">{
+        return systemdTemplateName
+}</span>
+
+func (s *SystemdService) GetFileName() string <span class="cov0" title="0">{
+        return systemdFileName
+}</span>
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package template
+
+import (
+        "fmt"
+        "os"
+        "path/filepath"
+        "strings"
+        "text/template"
+)
+
+type Generator interface {
+        GetTemplateStruct() interface{}
+        GetFileContent() string
+        GetTemplateName() string
+        GetFileName() string
+}
+
+func GenerateTemplate(g Generator, outputPath string) error <span class="cov8" title="1">{
+        tpl, err := template.New(g.GetTemplateName()).Parse(g.GetFileContent())
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error getting template instance: %v", err)
+        }</span>
+
+        <span class="cov8" title="1">if !filepath.IsAbs(outputPath) </span><span class="cov8" title="1">{
+                return fmt.Errorf("output path is not absolute: %s", outputPath)
+        }</span>
+        // if last char of outputPath is "/" we want to remove,
+        // so the final output will be cleaned.
+        // this way: /root/template.file instead of /root//template.file
+        <span class="cov8" title="1">if outputPath != "/" &amp;&amp; outputPath[len(outputPath)-1:] == "/" </span><span class="cov8" title="1">{
+                outputPath = strings.TrimSuffix(outputPath, "/")
+        }</span>
+
+        <span class="cov8" title="1">outFile, err := os.Create(filepath.Join(outputPath, g.GetFileName()))
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error creating output file: %v", err)
+        }</span>
+
+        <span class="cov8" title="1">err = tpl.Execute(outFile, g.GetTemplateStruct())
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error writing content into file: %v", err)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">/*
+Copyright © 2022 Alessio Greggi
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+package main
+
+import "github.com/alegrey91/fwdctl/cmd"
+
+func main() <span class="cov8" title="1">{
+        cmd.Execute()
+}</span>
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package iptables
+
+import (
+        "fmt"
+        "strconv"
+        "strings"
+
+        "github.com/coreos/go-iptables/iptables"
+)
+
+var (
+        label string = "fwdctl"
+)
+
+type IPTablesInstance struct {
+        *iptables.IPTables
+}
+
+func NewIPTablesInstance() (*IPTablesInstance, error) <span class="cov8" title="1">{
+        ipt := IPTablesInstance{}
+        iptables, err := getIPTablesInstance()
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed: %v", err)
+        }</span>
+        <span class="cov8" title="1">ipt.IPTables = iptables
+        return &amp;ipt, nil</span>
+}
+
+func (ipt *IPTablesInstance) ValidateForward(rule *Rule) error <span class="cov8" title="1">{
+        return validate(rule.Iface, rule.Proto, rule.Dport, rule.Saddr, rule.Sport)
+}</span>
+
+func (ipt *IPTablesInstance) CreateForward(rule *Rule) error <span class="cov8" title="1">{
+        // example rule:
+        // iptables -t nat -A PREROUTING -i eth0 -p tcp -m tcp --dport 3000 -j DNAT --to-destination 192.168.199.105:80
+
+        // check if input interface exists on the system
+        ifaceExits, err := interfaceExists(rule.Iface)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error reading interfaces: %v", err)
+        }</span>
+        <span class="cov8" title="1">if !ifaceExits </span><span class="cov0" title="0">{
+                return fmt.Errorf("interface %s does not exists", rule.Iface)
+        }</span>
+
+        // check if provided rule already exists
+        <span class="cov8" title="1">ruleExists, err := ipt.Exists(FwdTable, FwdChain, rule.String()...)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("%v", err)
+        }</span>
+        <span class="cov8" title="1">if ruleExists </span><span class="cov0" title="0">{
+                return fmt.Errorf("rule already exists")
+        }</span>
+
+        // apply provided rule
+        <span class="cov8" title="1">err = ipt.AppendUnique(FwdTable, FwdChain, rule.String()...)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("rule failed: %v", err)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (ipt *IPTablesInstance) ListForward(outputFormat string) (map[int]string, error) <span class="cov8" title="1">{
+        ruleList, err := ipt.List(FwdTable, FwdChain)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed listing rules: %v", err)
+        }</span>
+
+        // check listed rules are tagged with custom tag
+        <span class="cov8" title="1">fwdRules := make(map[int]string)
+        for ruleId, rule := range ruleList </span><span class="cov8" title="1">{
+                if strings.Contains(rule, label) </span><span class="cov8" title="1">{
+                        fwdRules[ruleId] = rule
+                }</span>
+        }
+
+        <span class="cov8" title="1">return fwdRules, nil</span>
+}
+
+func (ipt *IPTablesInstance) DeleteForwardById(ruleId int) error <span class="cov8" title="1">{
+        // delete rule
+        err := ipt.Delete(FwdTable, FwdChain, strconv.Itoa(ruleId))
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed deleting rule n. %d\nerr: %v", ruleId, err)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (ipt *IPTablesInstance) DeleteForwardByRule(rule *Rule) error <span class="cov8" title="1">{
+        // TODO: create function to return []string with packed rule, passing iface, proto, etc as arguments.
+        err := ipt.Delete(FwdTable, FwdChain, rule.String()...)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed deleting rule: '%s'\n err: %v", rule.String(), err)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (ipt *IPTablesInstance) DeleteAllForwards() error <span class="cov8" title="1">{
+        ruleList, err := ipt.List(FwdTable, FwdChain)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed listing rules: %v", err)
+        }</span>
+
+        // check listed rules are tagged with custom tag
+        <span class="cov8" title="1">fwdRules := make(map[int]string)
+        for ruleId, rule := range ruleList </span><span class="cov8" title="1">{
+                if strings.Contains(rule, label) </span><span class="cov8" title="1">{
+                        fwdRules[ruleId] = rule
+                }</span>
+        }
+
+        <span class="cov8" title="1">for _, rule := range fwdRules </span><span class="cov8" title="1">{
+                r, err := ExtractRuleInfo(rule)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("error extracting rule info: %v", err)
+                }</span>
+
+                <span class="cov8" title="1">err = ipt.Delete(FwdTable, FwdChain, r.String()...)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("error deleting rule: %v", err)
+                }</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package iptables
+
+import (
+        "net"
+)
+
+func interfaceExists(iface string) (bool, error) <span class="cov8" title="1">{
+        ifi, err := net.InterfaceByName(iface)
+        if err != nil </span><span class="cov8" title="1">{
+                return false, err
+        }</span>
+
+        <span class="cov8" title="1">if ifi != nil </span><span class="cov8" title="1">{
+                return true, nil
+        }</span>
+        <span class="cov0" title="0">return false, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package iptables
+
+import (
+        "fmt"
+        "strconv"
+        "strings"
+)
+
+type Rule struct {
+        Iface   string `json:"iface" yaml:"iface" default:"lo"`
+        Proto   string `json:"proto" yaml:"proto" default:"tcp"`
+        Dport   int    `json:"dport" yaml:"dport"`
+        Saddr   string `json:"saddr" yaml:"saddr"`
+        Sport   int    `json:"sport" yaml:"sport"`
+        Comment string `json:"comment,omitempty" yaml:"comment,omitempty"`
+        // Hooks are commands executed after a forward is created or deleted.
+        // They are not part of the rule's iptables representation nor its
+        // identity hash, so changing a hook never churns the underlying forward.
+        Hooks *Hooks `json:"hooks,omitempty" yaml:"hooks,omitempty"`
+}
+
+// Hooks holds optional commands run after the corresponding forward
+// lifecycle event. Each command is executed through "sh -c".
+type Hooks struct {
+        OnCreate string `json:"on-create,omitempty" yaml:"on-create,omitempty"`
+        OnDelete string `json:"on-delete,omitempty" yaml:"on-delete,omitempty"`
+}
+
+// HookEnv returns the rule's fields as KEY=VALUE strings to be exposed as
+// environment variables to a hook command.
+func (rule *Rule) HookEnv() []string <span class="cov8" title="1">{
+        return []string{
+                "FWDCTL_IFACE=" + rule.Iface,
+                "FWDCTL_PROTO=" + rule.Proto,
+                "FWDCTL_DPORT=" + strconv.Itoa(rule.Dport),
+                "FWDCTL_SADDR=" + rule.Saddr,
+                "FWDCTL_SPORT=" + strconv.Itoa(rule.Sport),
+        }
+}</span>
+
+func NewRule(iface string, proto string, dport int, saddr string, sport int) *Rule <span class="cov8" title="1">{
+        return &amp;Rule{
+                Iface:   iface,
+                Proto:   proto,
+                Dport:   dport,
+                Saddr:   saddr,
+                Sport:   sport,
+                Comment: label,
+        }
+}</span>
+
+// ExtractRuleInfo extract forward information from rule
+// if it matches the requirements.
+// Returns the Rule struct and error
+func ExtractRuleInfo(rawRule string) (*Rule, error) <span class="cov8" title="1">{
+        // extract rules info:
+        // -t nat -A PREROUTING -i eth0 -p tcp -m tcp --dport 3000 -j DNAT --to-destination 192.168.199.105:80
+        // result:
+        // Rule{Iface: eth0, Proto: tcp, Dport: 3000, Saddr: 192.168.199.105, Sport: 80}
+        ruleSplit := strings.Split(rawRule, " ")
+        rule := &amp;Rule{}
+        for id, arg := range ruleSplit </span><span class="cov8" title="1">{
+                switch arg </span>{
+                case "-i":<span class="cov8" title="1">
+                        rule.Iface = ruleSplit[id+1]</span>
+                case "-p":<span class="cov8" title="1">
+                        rule.Proto = ruleSplit[id+1]</span>
+                case "--dport":<span class="cov8" title="1">
+                        dport, err := strconv.Atoi(ruleSplit[id+1])
+                        if err != nil </span><span class="cov0" title="0">{
+                                return nil, fmt.Errorf("error converting string '%s' to int: %v", ruleSplit[id+1], err)
+                        }</span>
+                        <span class="cov8" title="1">rule.Dport = dport</span>
+                case "--to-destination":<span class="cov8" title="1">
+                        rule.Saddr = strings.Split(ruleSplit[id+1], ":")[0]
+                        sport, err := strconv.Atoi(strings.Split(ruleSplit[id+1], ":")[1])
+                        if err != nil </span><span class="cov0" title="0">{
+                                return nil, fmt.Errorf("error converting string '%s' to int: %v", ruleSplit[id+1], err)
+                        }</span>
+                        <span class="cov8" title="1">rule.Sport = sport</span>
+                }
+        }
+        <span class="cov8" title="1">if rule.Iface == "" </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("missing iface value")
+        }</span>
+        <span class="cov8" title="1">if rule.Proto == "" </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("missing proto value")
+        }</span>
+        <span class="cov8" title="1">if rule.Dport == 0 </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("missing dport value")
+        }</span>
+        <span class="cov8" title="1">if rule.Saddr == "" </span><span class="cov8" title="1">{
+                return nil, fmt.Errorf("missing saddr value")
+        }</span>
+        <span class="cov8" title="1">if rule.Sport == 0 </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("missing sport value")
+        }</span>
+
+        <span class="cov8" title="1">return rule, nil</span>
+}
+
+// String returns a list of string that compose the iptables rule.
+// Eg: -t nat -A PREROUTING -i eth0 -p tcp -m tcp --dport 3000 -m comment --comment fwdctl -j DNAT --to-destination 192.168.199.105:80
+func (rule *Rule) String() []string <span class="cov8" title="1">{
+        return []string{
+                "-i", rule.Iface,
+                "-p", rule.Proto,
+                "-m", rule.Proto,
+                "--dport", fmt.Sprintf("%d", rule.Dport),
+                "-m", "comment", "--comment", label,
+                "-j", FwdTarget,
+                "--to-destination", rule.Saddr + ":" + fmt.Sprintf("%d", rule.Sport),
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package iptables
+
+import (
+        "sync"
+
+        "github.com/coreos/go-iptables/iptables"
+)
+
+var once sync.Once
+
+type single *iptables.IPTables
+
+var singleInstance single
+
+// getIPTablesInstance create a singletone instance for iptables.New()
+func getIPTablesInstance() (*iptables.IPTables, error) <span class="cov8" title="1">{
+        var err error
+        if singleInstance == nil </span><span class="cov8" title="1">{
+                once.Do(func() </span><span class="cov8" title="1">{
+                        singleInstance, err = iptables.New()
+                }</span>)
+        }
+
+        <span class="cov8" title="1">return singleInstance, err</span>
+}
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package iptables
+
+import (
+        "fmt"
+        "net"
+)
+
+func validateIface(iface string) error <span class="cov8" title="1">{
+        if iface == "" </span><span class="cov8" title="1">{
+                return fmt.Errorf("name is empty")
+        }</span>
+        <span class="cov8" title="1">ifaces, err := net.Interfaces()
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("error: %v", err)
+        }</span>
+        <span class="cov8" title="1">found := false
+        for _, i := range ifaces </span><span class="cov8" title="1">{
+                if i.Name == iface </span><span class="cov8" title="1">{
+                        found = true
+                }</span>
+        }
+        <span class="cov8" title="1">if !found </span><span class="cov8" title="1">{
+                return fmt.Errorf("not found")
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func validateProto(proto string) error <span class="cov8" title="1">{
+        if proto == "" </span><span class="cov0" title="0">{
+                return fmt.Errorf("protocol name is empty")
+        }</span>
+        <span class="cov8" title="1">if (proto != "tcp") &amp;&amp; (proto != "udp") &amp;&amp; (proto != "icmp") </span><span class="cov8" title="1">{
+                return fmt.Errorf("protocol name not allowed")
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func validatePort(port int) error <span class="cov8" title="1">{
+        if port &lt; 1 || port &gt; 65535 </span><span class="cov8" title="1">{
+                return fmt.Errorf("port number not allowed")
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func validateAddress(address string) error <span class="cov8" title="1">{
+        // not a valid check for now.
+        if address == "" </span><span class="cov8" title="1">{
+                return fmt.Errorf("address is empty")
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+// validate returns both bool and error.
+// The boolean return true in case the rule passes all checks.
+// In case it does not, then the error will describe the problem.
+func validate(iface string, proto string, dport int, saddr string, sport int) error <span class="cov8" title="1">{
+        err := validateIface(iface)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("interface: '%s' %v", iface, err)
+        }</span>
+
+        <span class="cov8" title="1">err = validateProto(proto)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("protocol: '%s' %v", proto, err)
+        }</span>
+
+        <span class="cov8" title="1">err = validatePort(dport)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("destination port: '%d' %v", dport, err)
+        }</span>
+
+        <span class="cov8" title="1">err = validateAddress(saddr)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("source address: '%s' %v", saddr, err)
+        }</span>
+
+        <span class="cov8" title="1">err = validatePort(sport)
+        if err != nil </span><span class="cov8" title="1">{
+                return fmt.Errorf("source port: '%d' %v", sport, err)
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package main
+
+import (
+        "crypto/rand"
+        "encoding/base64"
+        "fmt"
+        "os"
+        "os/exec"
+        "path/filepath"
+        "regexp"
+        "strings"
+
+        "github.com/alegrey91/fwdctl/pkg/iptables"
+        goiptables "github.com/coreos/go-iptables/iptables"
+        "github.com/rogpeppe/go-internal/testscript"
+)
+
+func fwdExists(ts *testscript.TestScript, neg bool, args []string) <span class="cov8" title="1">{
+        if len(args) &lt; 5 </span><span class="cov0" title="0">{
+                ts.Fatalf("syntax: fwd_exists iface proto dest_port src_addr src_port")
+        }</span>
+
+        <span class="cov8" title="1">ipt, err := goiptables.New()
+        if err != nil </span><span class="cov0" title="0">{
+                ts.Fatalf("error creating iptables instance: %q", err)
+        }</span>
+
+        <span class="cov8" title="1">ruleSpec := []string{
+                "-i", args[0], // interface
+                "-p", args[1], // protocol
+                "-m", args[1], // protocol
+                "--dport", args[2], // destination-port
+                "-m", "comment", "--comment", "fwdctl",
+                "-j", iptables.FwdTarget, // target (DNAT)
+                "--to-destination", args[3] + ":" + args[4], // source-address / source-port
+        }
+
+        exists, err := ipt.Exists(iptables.FwdTable, iptables.FwdChain, ruleSpec...)
+        if err != nil </span><span class="cov0" title="0">{
+                ts.Fatalf("error checking rule: %v", err)
+        }</span>
+        <span class="cov8" title="1">if neg &amp;&amp; !exists </span><span class="cov8" title="1">{
+                ts.Logf("forward doesn't exist")
+                return
+        }</span>
+        <span class="cov8" title="1">if !exists </span><span class="cov0" title="0">{
+                ts.Fatalf("forward doesn't exist")
+        }</span>
+}
+
+//nolint:all
+func execCmd(ts *testscript.TestScript, neg bool, args []string) <span class="cov0" title="0">{
+        var backgroundSpecifier = regexp.MustCompile(`^&amp;([a-zA-Z_0-9]+&amp;)?$`)
+        uuid := getRandomString()
+        workDir, err := os.Getwd()
+        if err != nil </span><span class="cov0" title="0">{
+                ts.Fatalf("unable to find work dir: %v", err)
+        }</span>
+        <span class="cov0" title="0">customCommand := []string{
+                "/usr/sbin/harpoon",
+                "capture",
+                "-f",
+                "main.main",
+                "--save",
+                "--directory",
+                fmt.Sprintf("%s/integration-test-syscalls", workDir),
+                "--include-cmd-stdout",
+                "--include-cmd-stderr",
+                "--name",
+                fmt.Sprintf("main_main_%s", uuid),
+                "--",
+        }
+
+        // find binary path for primary command
+        cmdPath, err := exec.LookPath(args[0])
+        if err != nil </span><span class="cov0" title="0">{
+                ts.Fatalf("unable to find binary path for %s: %v", args[0], err)
+        }</span>
+        <span class="cov0" title="0">args[0] = cmdPath
+        customCommand = append(customCommand, args...)
+
+        ts.Logf("executing tracing command: %s", strings.Join(customCommand, " "))
+        // check if command has '&amp;' as last char to be ran in background
+        if len(args) &gt; 0 &amp;&amp; backgroundSpecifier.MatchString(args[len(args)-1]) </span><span class="cov0" title="0">{
+                _, err = execBackground(ts, customCommand[0], customCommand[1:len(args)-1]...)
+        }</span> else<span class="cov0" title="0"> {
+                err = ts.Exec(customCommand[0], customCommand[1:]...)
+        }</span>
+        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
+                ts.Logf("[%v]\n", err)
+                if !neg </span><span class="cov0" title="0">{
+                        ts.Fatalf("unexpected go command failure")
+                }</span>
+        } else<span class="cov0" title="0"> {
+                if neg </span><span class="cov0" title="0">{
+                        ts.Fatalf("unexpected go command success")
+                }</span>
+        }
+}
+
+func execBackground(ts *testscript.TestScript, command string, args ...string) (*exec.Cmd, error) <span class="cov0" title="0">{
+        cmd := exec.Command(command, args...)
+        path := ts.MkAbs(".")
+        dir, _ := filepath.Split(path)
+
+        var stdoutBuf, stderrBuf strings.Builder
+        cmd.Dir = dir
+        cmd.Env = append(cmd.Env, "PWD="+dir)
+        cmd.Stdout = &amp;stdoutBuf
+        cmd.Stderr = &amp;stderrBuf
+        return cmd, cmd.Start()
+}</span>
+
+//nolint:all
+func getRandomString() string <span class="cov0" title="0">{
+        b := make([]byte, 4) // 4 bytes will give us 6 base64 characters
+        _, err := rand.Read(b)
+        if err != nil </span><span class="cov0" title="0">{
+                return ""
+        }</span>
+        <span class="cov0" title="0">randomString := base64.URLEncoding.EncodeToString(b)[:6]
+        return randomString</span>
+}
+
+func customCommands() map[string]func(ts *testscript.TestScript, neg bool, args []string) <span class="cov8" title="1">{
+        return map[string]func(ts *testscript.TestScript, neg bool, args []string){
+
+                // fwd_exists check that the given forward exists
+                // invoke as "fwd_exists iface proto dest_port src_addr src_port"
+                "fwd_exists": fwdExists,
+                "exec_cmd":   execCmd,
+        }
+}</span>
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
